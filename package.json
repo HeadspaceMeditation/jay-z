@@ -27,9 +27,18 @@
   "scripts": {
     "build": "tsc",
     "prepare": "yarn build",
-    "test": "jest"
+    "test": "jest && yarn test:scripts",
+    "publish:github": "node scripts/publish-github-packages.cjs",
+    "test:scripts": "node --test scripts/"
   },
   "author": "Ginger",
   "license": "Apache 2.0",
-  "packageManager": "yarn@3.6.4"
+  "packageManager": "yarn@3.6.4",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/HeadspaceMeditation/jay-z.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
 }

@@ -23,7 +23,13 @@ JayZ is designed to work with KMS. But you can bring your own keys too.
 
 ### 1. Install
 
-First install jay-z - `npm install @ginger.io/jay-z`
+First install jay-z - `npm install @ginger.io/jay-z@npm:@headspacemeditation/jay-z` (published to GitHub Packages; imports stay `@ginger.io/jay-z`).
+Add to `.npmrc` (or the `headspacemeditation` scope in `.yarnrc.yml`), with a `GITHUB_TOKEN` that has `read:packages`:
+
+```
+@headspacemeditation:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
+```
 
 ### 2. Get yourself a JayZ
 
@@ -103,3 +109,16 @@ This would use each data key for 100 `encrypt` operations, before requesting a f
 4. A `__jayz__metadata` field is appended to your object. This contains data like the encrypted data key (provided by the KeyProvider), the generated nonce, a list of field names that were encrypted and the encryption scheme version.
 
 5. When it's time to decrypt data, JayZ grabs the `__jayz__metadata` field off the object and asks the `DataKeyProvider` to decrypt the data key (e.g. `KMSDataKeyProvider` makes an API call to [`decrypt`](https://docs.aws.amazon.com/AWSJavaScriptSDK/latest/AWS/KMS.html#decrypt-property)). We re-derive the encryption key (same step as #2 above) and use that to decrypt each encrypted field on your object.
+
+## Publishing
+
+Releases go to GitHub Packages as `@headspacemeditation/jay-z`; the source package name stays `@ginger.io/jay-z`.
+Bump `version` in `package.json`, then run:
+
+```sh
+GITHUB_TOKEN=<token with write:packages> yarn publish:github   # add --dry-run to check first
+```
+
+`scripts/publish-github-packages.cjs` builds, rewrites the published `package.json` (renames it and turns
+`@ginger.io/*` dependencies into `npm:@headspacemeditation/*` aliases), publishes, then restores `package.json`.
+Do not run `npm publish` / `yarn npm publish` directly.
